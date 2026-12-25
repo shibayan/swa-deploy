@@ -13,8 +13,26 @@ vulnerabilities:
     paths:
       - package-lock.json
     statement: >
-      minimatch 10.x has no patched release and @actions/glob requires ^10. The
-      action only passes its own fixed cache path to @actions/glob, so crafted
-      glob patterns cannot reach minimatch. Revisit once @actions/glob allows
-      minimatch 11.
+      @actions/glob requires minimatch 10.x. The action passes only its own
+      fixed cache path, and @actions/glob does not set optimizationLevel to 2.
+      Revisit once @actions/glob supports minimatch 11.
+    expired_at: 2027-01-31
+
+  - id: CVE-2026-140006
+    paths:
+      - package-lock.json
+    statement: >
+      The cache path is constructed by the action, and @actions/glob does not
+      call minimatch.escape. Its partial matching still requires matchOne, which
+      minimatch 11 removed from the public API. Revisit once @actions/glob
+      supports minimatch 11.
+    expired_at: 2027-01-31
+
+  - id: CVE-2025-5890
+    paths:
+      - package-lock.json
+    statement: >
+      The action passes only the runner home directory joined with .swa/deploy
+      to @actions/cache. Caller-supplied deployment paths never reach the glob
+      parser. Revisit when actions/toolkit publishes a patched @actions/glob.
     expired_at: 2027-01-31
