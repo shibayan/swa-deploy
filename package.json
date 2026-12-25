@@ -1,7 +1,7 @@
 {
   "name": "swa-deploy",
   "description": "GitHub Action to deploy prebuilt assets to Azure Static Web Apps",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "author": "shibayan",
   "type": "module",
   "private": true,
@@ -64,6 +64,13 @@
     "ts-jest": "29.4.15",
     "ts-jest-resolver": "2.0.1",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "glob@>=9 <14.0.6": "14.0.6",
+    "test-exclude": {
+      "minimatch": "11.0.23"
+    },
+    "undici@5": "6.29.2"
   },
   "volta": {
     "node": "24.21.0"
